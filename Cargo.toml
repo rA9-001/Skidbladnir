@@ -1,0 +1,49 @@
+[package]
+name = "compresser"
+version = "2.0.0"
+edition = "2024"
+description = "Tiny right-click zip compressor and extractor for Windows."
+repository = "https://github.com/rA9-001/Skidbladnir"
+publish = false
+
+[[bin]]
+name = "Compresser"
+path = "src/main.rs"
+
+[dependencies]
+windows-sys = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Environment",
+    "Win32_System_IO",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_System_WindowsProgramming",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# Build-time only: embeds the manifest, the version and the password dialog.
+[build-dependencies]
+winresource = "0.1"
+
+[profile.dev]
+panic = "abort"
+opt-level = 1
+
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

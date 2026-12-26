@@ -1,0 +1,13 @@
+
+// Password. 101 = which archive, 102 = input, 1 = OK, 2 = Cancel.
+1 DIALOGEX 0, 0, 220, 64
+STYLE 0x80C808C8
+EXSTYLE 0x00000008
+CAPTION "Compresser"
+FONT 9, "Segoe UI"
+{
+    CONTROL "", 101, "Static", 0x50004080, 8, 7, 204, 10
+    EDITTEXT 102, 8, 21, 204, 13, 0x508100A0
+    DEFPUSHBUTTON "OK", 1, 108, 43, 50, 14
+    PUSHBUTTON "Cancel", 2, 162, 43, 50, 14
+}
