@@ -410,21 +410,18 @@ fn compress_piece(
         let mut result = check(archive, (library.write_header)(archive, raw));
         // The last piece takes whatever there is, in case the file has grown.
         while result.is_ok() && !ui::stopped() && (piece.last || entry.size < PIECE) {
+            // Usually a full buffer. A file that is being written may come in smaller parts,
+            // which go one after the other, so that a small file is in the buffer as a whole.
+            let at = entry.size as usize % BUFFER;
+            let part = buffer.as_mut_ptr().add(at);
             let mut read = 0;
-            if ReadFile(
-                file,
-                buffer.as_mut_ptr(),
-                BUFFER as u32,
-                &mut read,
-                null_mut(),
-            ) == 0
-            {
+            if ReadFile(file, part, (BUFFER - at) as u32, &mut read, null_mut()) == 0 {
                 result = Err(Text::last_error());
             }
             if read == 0 {
                 break;
             }
-            let written = (library.write_data)(archive, buffer.as_ptr(), read as usize);
+            let written = (library.write_data)(archive, part, read as usize);
             result = check(archive, written as c_int);
             entry.size += read as u64;
             ui::DONE.fetch_add(read as u64, Relaxed);
@@ -453,7 +450,7 @@ fn compress_piece(
         // Did not get smaller, and is still in the buffer.
         entry.method = 0;
         data.clear();
-        data.extend(buffer.iter().take(entry.size as usize));
+        data.extend_from_slice(buffer.get(..entry.size as usize).unwrap_or_default());
     } else {
         data.truncate(data.len() - 8);
     }
