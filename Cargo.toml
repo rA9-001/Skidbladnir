@@ -1,6 +1,6 @@
 [package]
 name = "compresser"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2024"
 description = "Tiny right-click zip compressor and extractor for Windows."
 repository = "https://github.com/rA9-001/Skidbladnir"

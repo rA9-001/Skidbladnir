@@ -1,7 +1,7 @@
 # Compresser
 
 Adds three entries to the right-click menu of Windows: one that packs files and folders into a ZIP,
-and two that unpack ZIPs and most other archives. One 34 KB executable, written in Rust, no runtime,
+and two that unpack ZIPs and most other archives. One 41 KB executable, written in Rust, no runtime,
 no other files.
 
 ## Install
