@@ -8,6 +8,7 @@ fn main() {
     winresource::WindowsResource::new()
         .set("ProductName", "Compresser")
         .set("FileDescription", "Compresser")
+        .set_icon_with_id("res/skidbladnir.ico", "1")
         .set_manifest(&manifest)
         .append_rc_content(include_str!("res/dialogs.rc"))
         .compile()
